@@ -2,6 +2,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "PluginProcessor.h"
+#include "CDUpdate.h"
 #include "Rebel.h"
 
 class FlatLookAndFeel : public juce::LookAndFeel_V4
@@ -146,6 +147,8 @@ private:
 
     std::vector<Plate> plates;
     juce::Rectangle<int> logoArea, badgeArea, crestArea, meterArea, presetArea, stripeArea, scArea, latArea;
+    // "UPDATE" lamp on the Castle Danger plate, shown when the site lists a newer version
+    cdupdate::Badge updateBadge { "flatliner", JucePlugin_VersionString, "https://castledangermusic.com/project/flatliner/#download" };
     juce::Image backdrop, logoImage;
     float inMeter = 0, outMeter = 0, flicker = 0;
     int lastStatusKey = -1, linkTick = 0;

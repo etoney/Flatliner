@@ -782,6 +782,8 @@ FlatlinerEditor::FlatlinerEditor (FlatlinerProcessor& p)
 
     refreshPresetBox();
     addAndMakeVisible (rebel);
+    addChildComponent (updateBadge);
+    updateBadge.setFont (tex::stencil (13.0f));
     setSize (940, 580);
     startTimerHz (30);
 }
@@ -826,6 +828,7 @@ void FlatlinerEditor::resized()
     gauge.setBounds (20, 14, 86, 86);
     badgeArea  = { 460, 14, 252, 86 };
     crestArea  = { 468, 19, 76, 76 };
+    updateBadge.setBounds (crestArea.getRight() + 6, badgeArea.getY() + 57, badgeArea.getRight() - crestArea.getRight() - 14, 18);   // over "WE MAKE MUSIC"
     presetArea = { 724, 14, 198, 86 };
     presetBox.setBounds (724, 36, 198, 26);
     prevButton.setBounds (724, 70, 28, 24);

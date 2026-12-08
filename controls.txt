@@ -99,10 +99,9 @@ GETTING STARTED
 -------------------------------------------------------------------------------
 ARA: FLATLINER ON THE CLIP ITSELF
 -------------------------------------------------------------------------------
-  In a DAW with ARA (Studio Pro, Logic, Cubase, Reaper and others), apply
-  Flatliner to the clip instead of inserting it on the track. In Studio
-  Pro: drag Flatliner from the browser onto the clip (or pick it from the
-  clip's right-click menu).
+  In a DAW with ARA, apply Flatliner to the clip instead of inserting it on
+  the track (usually by dragging it from the plugin browser onto the clip,
+  or from the clip's right-click menu).
 
   It then reads the whole take as soon as the DAW lets it (a few seconds,
   without playing), and plans the ride with the whole take in view:
@@ -127,7 +126,7 @@ ARA: FLATLINER ON THE CLIP ITSELF
   A clip at a different sample rate from the song plays untouched for now.
   Flatliner goes on tracks, not buses: a bus has no clip for ARA. (One
   still on a bus works in live mode; The Master suggests moving it.)
-  In a DAW without ARA (Ableton Live), Flatliner is always in live mode.
+  In a DAW without ARA, Flatliner is always in live mode.
 
 -------------------------------------------------------------------------------
 LINKED TO THE MASTER

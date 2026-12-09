@@ -68,7 +68,7 @@ int main (int argc, char** argv)
         // latency follows LOOKAHEAD and is reported to the host
         for (float ms : { 0.0f, 10.0f, 25.0f })
         {
-            p.setCurrentProgram (0);
+            p.loadProgram (0);
             setP (p, "lookahead", ms);
             p.prepareToPlay (48000.0, 512);
             check (p.getLatencySamples() == juce::roundToInt (ms * 0.001 * 48000.0), juce::String::formatted ("host latency for %.0f ms lookahead: %d samples", ms, p.getLatencySamples()));
@@ -77,7 +77,7 @@ int main (int argc, char** argv)
         // every factory preset loads and processes a quiet/loud performance without blowing up
         for (int i = 0; i < p.getNumPrograms(); ++i)
         {
-            p.setCurrentProgram (i);
+            p.loadProgram (i);
             performance (p, 5);
             const float f = p.getEngine().faderDb.load(), range = p.apvts.getRawParameterValue ("range")->load();
             check (std::isfinite (f) && std::abs (f) <= range + 0.01f, "preset '" + p.getProgramName (i) + "' rides inside its range (" + juce::String (f, 1) + " dB)");
@@ -85,7 +85,7 @@ int main (int argc, char** argv)
 
         // the quiet/loud performance really gets levelled
         {
-            p.setCurrentProgram (0);
+            p.loadProgram (0);
             setP (p, "range", 18.0f); setP (p, "speed", 100.0f); setP (p, "lookahead", 0.0f); setP (p, "target", -20.0f);
             performance (p, 4);                       // ends at the end of a "loud" stretch is not guaranteed; just check the fader moved the right way
             const float f = p.getEngine().faderDb.load();
@@ -94,12 +94,12 @@ int main (int argc, char** argv)
 
         // user presets: save -> change -> load -> delete
         {
-            p.setCurrentProgram (0);
+            p.loadProgram (0);
             setP (p, "range", 9.0f); setP (p, "speed", 72.0f);
             check (p.saveUserPreset ("__test flat"), "save user preset");
             const auto f = FlatlinerProcessor::fileForPresetName ("__test flat");
             check (f.existsAsFile() && f.getFullPathName().contains ("Castle Danger"), "preset file in the Castle Danger folder: " + f.getFullPathName());
-            p.setCurrentProgram (0);
+            p.loadProgram (0);
             check (p.loadUserPreset (f) && std::abs (p.apvts.getRawParameterValue ("range")->load() - 9.0f) < 0.01f
                    && std::abs (p.apvts.getRawParameterValue ("speed")->load() - 72.0f) < 0.01f, "load user preset");
             f.deleteFile();
@@ -149,17 +149,17 @@ int main (int argc, char** argv)
     {
         FlatlinerProcessor p;
         p.setPlayConfigDetails (2, 2, 48000.0, 512);
-        p.setCurrentProgram (3); // Lead Vocal: Locked In
+        p.loadProgram (3); // Lead Vocal: Locked In
         std::unique_ptr<juce::AudioProcessorEditor> ed (p.createEditor());
         // let the scope / meters / gauge fill with a real ridden performance
         for (int i = 0; i < 12; ++i) { performance (p, 1); juce::MessageManager::getInstance()->runDispatchLoopUntil (60); }
         check (writePng (ed->createComponentSnapshot (ed->getLocalBounds(), true, 2.0f), dir.getChildFile ("gui.png")), "main snapshot");
 
-        p.setCurrentProgram (7); // Over The Music (sidechain + music)
+        p.loadProgram (7); // Over The Music (sidechain + music)
         for (int i = 0; i < 6; ++i) { performance (p, 1); juce::MessageManager::getInstance()->runDispatchLoopUntil (60); }
         check (writePng (ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f), dir.getChildFile ("gui_music.png")), "music snapshot");
 
-        p.setCurrentProgram (10); // Live Tracking
+        p.loadProgram (10); // Live Tracking
         setP (p, "ride", 0.0f);
         juce::MessageManager::getInstance()->runDispatchLoopUntil (120);
         check (writePng (ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f), dir.getChildFile ("gui_off.png")), "ride-off snapshot");
@@ -173,7 +173,7 @@ int main (int argc, char** argv)
     {
         FlatlinerProcessor p;
         p.setPlayConfigDetails (2, 2, 48000.0, 512);
-        p.setCurrentProgram (3);
+        p.loadProgram (3);
         FlatlinerProcessor::AraView reading; reading.bound = true; reading.clips = 1;
         p.setAraViewForTest (reading);
         std::unique_ptr<juce::AudioProcessorEditor> ed (p.createEditor());

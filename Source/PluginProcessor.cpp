@@ -47,7 +47,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout FlatlinerProcessor::createLa
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "lookahead", 1 }, "Lookahead", NormalisableRange<float> (0.0f, 50.0f, 1.0f),    10.0f, msAttr));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "music", 1 },     "Music",     NormalisableRange<float> (0.0f, 100.0f, 1.0f),    0.0f, pctAttr));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "output", 1 },    "Output",    NormalisableRange<float> (-12.0f, 12.0f, 0.1f),   0.0f, dbAttr));
-    p.push_back (std::make_unique<AudioParameterBool>  (ParameterID { "ride", 1 },      "Ride",      true));
+    p.push_back (std::make_unique<AudioParameterBool>  (ParameterID { "ride", 1 },      "Ride",      false));   // pass-through until set
     p.push_back (std::make_unique<AudioParameterBool>  (ParameterID { "follow", 1 },    "Follow Sections", true));
     p.push_back (cdrebel::makeParam());
     return { p.begin(), p.end() };
@@ -218,6 +218,12 @@ void FlatlinerProcessor::loadProgram (int index)
     currentProgram = index;
     currentPresetName = flat::factoryPresets()[(size_t) index].name;
     resetToDefaults();
+    // A fresh insert starts as pass-through (so The Master hears the mix as it is), but the factory
+    // presets were made for the working settings: they start from those.
+    static const std::vector<std::pair<juce::String, float>> presetBase { { "ride", 1.0f } };
+    for (auto& [id, v] : presetBase)
+        if (auto* rp = apvts.getParameter (id))
+            rp->setValueNotifyingHost (rp->convertTo0to1 (v));
     for (auto& [id, v] : flat::factoryPresets()[(size_t) index].values)
         if (auto* rp = apvts.getParameter (id))
             rp->setValueNotifyingHost (rp->convertTo0to1 (v));

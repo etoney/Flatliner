@@ -11,6 +11,10 @@ lead guitar, a bass, a voice-over or anything else that jumps around.
 Tip: double-click a knob to reset it. Double-click the value under a knob to
 type an exact number (e.g. "-18" for the target).
 
+Starts as pass-through: a fresh Flatliner changes nothing (RIDE starts off) until you
+turn it up or The Master sets it. That way The Master hears your mix as it
+really is when it listens.
+
 
 -------------------------------------------------------------------------------
 RIDE

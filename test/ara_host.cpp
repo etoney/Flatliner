@@ -200,6 +200,8 @@ int main (int argc, char** argv)
 
     Head head;
     plugin->setPlayHead (&head);
+    // a fresh Flatliner starts with RIDE off (pass-through); these checks are about the ride itself
+    for (auto* prm : plugin->getParameters()) if (prm->getName (32) == "Ride") prm->setValueNotifyingHost (1.0f);
     plugin->setPlayConfigDetails (1, 1, SR, 512);
     plugin->setNonRealtime (true);   // render like an export (a DAW playing in real time reads ahead instead)
     plugin->prepareToPlay (SR, 512);
